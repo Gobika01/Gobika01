@@ -1,0 +1,78 @@
+----------------------------------------------------------------------------------------------------------------------------------------------
+Task is to calculate ab mod 1337 where a is a positive integer and b is an extremely large positive integer given in the form of an array.
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+/*Program*/
+
+class Solution {
+
+    public int superPow(int a, int[] b) {
+        return calculate(a, b, b.length);
+    }
+
+    public int calculate(int a, int[] b, int n) {
+
+        if (n == 0) {
+            return 1;
+        }
+
+        int last = b[n - 1];
+
+        int x = calculate(a, b, n - 1);
+
+        return (power(x, 10) * power(a, last)) % 1337;
+    }
+
+    public int power(int a, int b) {
+
+        int result = 1;
+        a = a % 1337;
+
+        while (b > 0) {
+
+            result = (result * a) % 1337;
+            b--;
+        }
+
+        return result;
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------------------------
+/*Output*/
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+=> Case 1
+Input
+a =
+2
+b =
+[3]
+Output
+8
+Expected
+8
+
+=> Case 2
+Input
+a =
+2
+b =
+[1,0]
+Output
+1024
+Expected
+1024
+
+=> Case 3
+Input
+a =
+1
+b =
+[4,3,3,8,5,2]
+Output
+1
+Expected
+1
+
+
